@@ -1,0 +1,78 @@
+{
+  "name": "WorkoutLog",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string"
+    },
+    "day_index": {
+      "type": "number"
+    },
+    "focus": {
+      "type": "string"
+    },
+    "exercise_id": {
+      "type": "string"
+    },
+    "exercise_name": {
+      "type": "string"
+    },
+    "muscle": {
+      "type": "string"
+    },
+    "sets_target": {
+      "type": "number"
+    },
+    "sets_done": {
+      "type": "number"
+    },
+    "done": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "date",
+    "exercise_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

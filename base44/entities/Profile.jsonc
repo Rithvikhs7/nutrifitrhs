@@ -1,0 +1,151 @@
+{
+  "name": "Profile",
+  "type": "object",
+  "properties": {
+    "display_name": {
+      "type": "string"
+    },
+    "body_type": {
+      "type": "string",
+      "enum": [
+        "ectomorph",
+        "mesomorph",
+        "endomorph"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow"
+      ]
+    },
+    "goal": {
+      "type": "string",
+      "enum": [
+        "build_muscle",
+        "lose_fat",
+        "recomp",
+        "maintain"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "sex": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ],
+      "enumColors": [
+        "blue",
+        "pink"
+      ]
+    },
+    "age": {
+      "type": "number"
+    },
+    "height_cm": {
+      "type": "number"
+    },
+    "weight_kg": {
+      "type": "number"
+    },
+    "activity_level": {
+      "type": "string",
+      "enum": [
+        "sedentary",
+        "light",
+        "moderate",
+        "high",
+        "athlete"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "yellow",
+        "purple"
+      ]
+    },
+    "training_days": {
+      "type": "number"
+    },
+    "equipment": {
+      "type": "string",
+      "enum": [
+        "full_gym",
+        "dumbbells",
+        "bodyweight"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "gray"
+      ]
+    },
+    "calorie_target": {
+      "type": "number"
+    },
+    "protein_target": {
+      "type": "number"
+    },
+    "carb_target": {
+      "type": "number"
+    },
+    "fat_target": {
+      "type": "number"
+    },
+    "onboarded": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "body_type",
+    "goal",
+    "weight_kg"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

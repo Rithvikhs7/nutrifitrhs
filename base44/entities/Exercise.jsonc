@@ -1,0 +1,134 @@
+{
+  "name": "Exercise",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "primary_muscle": {
+      "type": "string",
+      "enum": [
+        "Chest",
+        "Back",
+        "Shoulders",
+        "Biceps",
+        "Triceps",
+        "Forearms",
+        "Abs",
+        "Glutes",
+        "Quads",
+        "Hamstrings",
+        "Calves"
+      ],
+      "enumColors": [
+        "red",
+        "blue",
+        "yellow",
+        "purple",
+        "pink",
+        "gray",
+        "green",
+        "pink",
+        "yellow",
+        "blue",
+        "gray"
+      ]
+    },
+    "secondary_muscles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "equipment": {
+      "type": "string",
+      "enum": [
+        "Barbell",
+        "Dumbbell",
+        "Cable",
+        "Machine",
+        "Bodyweight",
+        "Kettlebell",
+        "Band"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "gray",
+        "yellow",
+        "green",
+        "pink",
+        "gray"
+      ]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "Beginner",
+        "Intermediate",
+        "Advanced"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "mechanics": {
+      "type": "string",
+      "enum": [
+        "Compound",
+        "Isolation"
+      ],
+      "enumColors": [
+        "purple",
+        "gray"
+      ]
+    },
+    "instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tip": {
+      "type": "string"
+    },
+    "poster_url": {
+      "type": "string"
+    },
+    "source_name": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "primary_muscle",
+    "equipment",
+    "difficulty"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
